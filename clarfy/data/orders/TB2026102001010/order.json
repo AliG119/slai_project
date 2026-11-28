@@ -1,0 +1,46 @@
+{
+  "order_id": "TB2026102001010",
+  "user_id": "U1003",
+  "platform": "淘宝",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "SHOE-RUN-42",
+      "title": "轻行缓震跑步鞋",
+      "category": "鞋靴",
+      "qty": 1,
+      "unit_price": 359.0,
+      "spec": "黑白配色 · 42 码 · 通勤运动"
+    }
+  ],
+  "paid_amount": 359.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": true,
+  "created_at": "2026-10-18T19:00:00+08:00",
+  "paid_at": "2026-10-18T19:02:00+08:00",
+  "shipped_at": "2026-10-19T09:00:00+08:00",
+  "delivered_at": "2026-10-20T13:00:00+08:00",
+  "carrier": "韵达快递",
+  "tracking_no": "YD5566778899",
+  "condition": {
+    "activated": false,
+    "opened": true,
+    "used": true,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 3,
+  "price_protection_days": 15,
+  "current_price": 359.0,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/person-wearing-pair-of-black-and-white-runnning-shoes-1040425/",
+    "author": "EVG Kowalievska",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "order_id": "PDD2026102200404",
+  "user_id": "U1002",
+  "platform": "拼多多",
+  "status": "待发货",
+  "items": [
+    {
+      "sku": "HOME-TABLE-CUSTOM",
+      "title": "原木时光定制餐桌",
+      "category": "定制商品",
+      "qty": 1,
+      "unit_price": 2680.0,
+      "spec": "实木 · 1.6 米 · 个性刻字款"
+    }
+  ],
+  "paid_amount": 2680.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": false,
+  "created_at": "2026-10-22T14:20:00+08:00",
+  "paid_at": "2026-10-22T14:22:00+08:00",
+  "shipped_at": null,
+  "delivered_at": null,
+  "carrier": null,
+  "tracking_no": null,
+  "condition": {
+    "activated": false,
+    "opened": false,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 12,
+  "price_protection_days": 0,
+  "current_price": 2680.0,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/minimal-interior-design-of-a-wooden-dining-table-13675272/",
+    "author": "Mendy Van Hoogdalem van Barneveld",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}

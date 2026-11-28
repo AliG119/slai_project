@@ -1,0 +1,58 @@
+{
+  "order_id": "ZTO2026102000606",
+  "user_id": "U1001",
+  "platform": "淘宝",
+  "status": "运输中",
+  "items": [
+    {
+      "sku": "BOOK-NOVEL-12",
+      "title": "慢读时光小说集",
+      "category": "图书",
+      "qty": 1,
+      "unit_price": 89.0,
+      "spec": "纸质珍藏版 · 全 2 册"
+    }
+  ],
+  "paid_amount": 89.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": false,
+  "created_at": "2026-10-18T16:00:00+08:00",
+  "paid_at": "2026-10-18T16:02:00+08:00",
+  "shipped_at": "2026-10-20T10:00:00+08:00",
+  "delivered_at": null,
+  "carrier": "中通快递",
+  "tracking_no": "ZT8890012345",
+  "condition": {
+    "activated": false,
+    "opened": false,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 0,
+  "price_protection_days": 15,
+  "current_price": 89.0,
+  "logistics_events": [
+    {
+      "time": "2026-10-20T22:10:00+08:00",
+      "status": "已揽收",
+      "desc": "杭州转运中心已揽收"
+    },
+    {
+      "time": "2026-10-21T09:00:00+08:00",
+      "status": "运输中",
+      "desc": "快件离开杭州转运中心，发往上海"
+    }
+  ],
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/stacked-books-1333742/",
+    "author": "Suzy Hazelwood",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}

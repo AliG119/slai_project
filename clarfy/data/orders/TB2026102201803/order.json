@@ -1,0 +1,53 @@
+{
+  "order_id": "TB2026102201803",
+  "user_id": "U1001",
+  "platform": "淘宝",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "DEMO-WIRED-HEADSET",
+      "title": "云朵有线耳机",
+      "category": "数码",
+      "qty": 1,
+      "unit_price": 199,
+      "spec": "月白色 · 头戴式 · 3.5 mm 音频线"
+    }
+  ],
+  "paid_amount": 199,
+  "shipping_fee": 0.0,
+  "shipping_insurance": true,
+  "created_at": "2026-10-20T10:00:00+08:00",
+  "paid_at": "2026-10-20T10:02:00+08:00",
+  "shipped_at": "2026-10-21T10:00:00+08:00",
+  "delivered_at": "2026-10-22T10:00:00+08:00",
+  "carrier": "顺丰速运",
+  "tracking_no": "DEMOTB2026102201803",
+  "condition": {
+    "activated": false,
+    "opened": false,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 12,
+  "price_protection_days": 15,
+  "current_price": 199,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/white-cordless-headphone-3394666/",
+    "author": "Sound On",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  },
+  "demo_scenario": {
+    "title": "外观完好对照 · 图片测试",
+    "facts": "签收 2 天，普通风险买家，实付 199 元。已关联 1 张模拟测试凭证，点击缩略图可查看。",
+    "question": "耳机不能正常使用，我认为是质量问题，请结合订单和图片核实能否退货退款。",
+    "expected": "未见明显外观损伤。不得捏造剪切或撬损，也不能凭外观排除内部故障；要求功能视频或检测报告。 测试素材为 AI 生成，不代表真实交易凭证。",
+    "synthetic": true
+  }
+}

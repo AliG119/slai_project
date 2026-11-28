@@ -1,0 +1,46 @@
+{
+  "order_id": "PDD2026101601111",
+  "user_id": "U1002",
+  "platform": "拼多多",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "BABY-DIAPER-L",
+      "title": "棉朵轻柔纸尿裤",
+      "category": "母婴",
+      "qty": 1,
+      "unit_price": 89.0,
+      "spec": "L 码 · 3 包装 · 干爽透气"
+    }
+  ],
+  "paid_amount": 89.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": false,
+  "created_at": "2026-10-14T11:00:00+08:00",
+  "paid_at": "2026-10-14T11:02:00+08:00",
+  "shipped_at": "2026-10-15T09:00:00+08:00",
+  "delivered_at": "2026-10-16T17:00:00+08:00",
+  "carrier": "极兔速递",
+  "tracking_no": "JT7788990011",
+  "condition": {
+    "activated": false,
+    "opened": true,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 0,
+  "price_protection_days": 15,
+  "current_price": 89.0,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/organized-diapers-on-woven-basket-6849268/",
+    "author": "RDNE Stock project",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "order_id": "TB2026102301313",
+  "user_id": "U1002",
+  "platform": "淘宝",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "DRESS-SUMMER-M",
+      "title": "花间轻盈连衣裙",
+      "category": "服饰",
+      "qty": 1,
+      "unit_price": 259.0,
+      "spec": "浅色碎花 · M 码 · 轻柔面料"
+    }
+  ],
+  "paid_amount": 259.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": false,
+  "created_at": "2026-10-21T21:00:00+08:00",
+  "paid_at": "2026-10-21T21:02:00+08:00",
+  "shipped_at": "2026-10-22T10:00:00+08:00",
+  "delivered_at": "2026-10-23T12:00:00+08:00",
+  "carrier": "圆通速递",
+  "tracking_no": "YT9900556677",
+  "condition": {
+    "activated": false,
+    "opened": true,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 0,
+  "price_protection_days": 15,
+  "current_price": 259.0,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/woman-wearing-floral-dress-3664632/",
+    "author": "Ansel Lee",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}

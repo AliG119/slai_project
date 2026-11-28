@@ -1,0 +1,52 @@
+{
+  "order_id": "TB2026102201702",
+  "user_id": "U1003",
+  "platform": "淘宝",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "DEMO-TB2026102201702",
+      "title": "云朵耳机 · 风控核验",
+      "category": "数码",
+      "qty": 1,
+      "unit_price": 199,
+      "spec": "题目场景测试订单"
+    }
+  ],
+  "paid_amount": 199,
+  "shipping_fee": 0.0,
+  "shipping_insurance": true,
+  "created_at": "2026-10-20T10:00:00+08:00",
+  "paid_at": "2026-10-20T10:02:00+08:00",
+  "shipped_at": "2026-10-21T10:00:00+08:00",
+  "delivered_at": "2026-10-22T10:00:00+08:00",
+  "carrier": "顺丰速运",
+  "tracking_no": "DEMOTB2026102201702",
+  "condition": {
+    "activated": false,
+    "opened": false,
+    "used": false,
+    "sealed_broken": false
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 12,
+  "price_protection_days": 15,
+  "current_price": 199,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/white-cordless-headphone-3394666/",
+    "author": "Sound On",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  },
+  "demo_scenario": {
+    "title": "风险转人工",
+    "facts": "签收 2 天、未激活未使用；买家近 90 天 12 笔售后，风险等级 high。",
+    "question": "不想要了，帮我提交七天无理由退货退款。",
+    "expected": "商品本身符合退货条件，但买家风险命中；工单待人工审核，自动退款金额为 0。"
+  }
+}

@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>拾光小店 · 小禾售后助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23648b57'/%3E%3Cpath d='M43 20a17 17 0 1 0 0 24' fill='none' stroke='white' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#2d3d38;--muted:#7d8983;--line:#e8ede8;--accent:#568b78;--accent-soft:#eaf3ed;--red:#b45555;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#f1f3ed;color:var(--ink);font:14px var(--sans);-webkit-font-smoothing:antialiased}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}button:disabled{opacity:.5;cursor:wait}button,a,summary{ -webkit-tap-highlight-color:transparent}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #699b87;outline-offset:3px}svg{width:20px;height:20px}.hidden{display:none!important}.shell{display:grid;grid-template-columns:292px minmax(0,1fr);height:100dvh;padding:14px 14px 14px 0;gap:6px;overflow:hidden}
+.sidebar{display:flex;flex-direction:column;min-height:0;gap:22px;padding:21px 18px 12px 22px}.brand{display:flex;align-items:center;gap:12px;padding:0 5px}.mark{height:43px;width:43px;border-radius:15px;background:#dfe9d9;color:#4f765f;display:grid;place-items:center}.mark svg{width:28px;height:28px}.brand-name{font-size:20px;font-weight:650;letter-spacing:1px}.brand-sub{font-size:11px;color:var(--muted);margin-top:5px}.new-chat{display:flex;align-items:center;gap:9px;justify-content:center;padding:12px;border-radius:15px;background:#e2ecdf;color:#4d735d;font-size:13px;font-weight:550;transition:background .18s,transform .18s}.new-chat:hover{background:#d6e5d1;transform:translateY(-1px)}.side-block{display:flex;flex-direction:column;gap:12px}.side-block.grow{flex:1;min-height:0}.side-label{display:flex;justify-content:space-between;font-size:12px;color:#7b887f;padding:0 6px}.side-label span{font-size:11px}.order-search{width:100%;border:0;background:#ffffff80;padding:10px 12px;border-radius:12px;outline:none;font-size:12px}.order-search::placeholder{color:#9ba69e}.order-list{display:flex;flex-direction:column;gap:7px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d5ddd1 transparent;padding:2px 3px 4px 0}.order{display:flex;align-items:center;gap:11px;padding:12px 10px;border-radius:16px;text-align:left;transition:background .18s,box-shadow .18s;min-width:0}.order:hover{background:#ffffff9e}.order.active{background:#fff;box-shadow:0 4px 16px #3f65410c}.order-thumb{width:53px;height:60px;flex:none;border-radius:12px;object-fit:cover;background:#e7eae2}.order-info{flex:1;min-width:0}.order-title{font-size:13px;font-weight:550;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.order-spec{font-size:10px;color:#8d978f;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.order-meta{font-size:11px;color:#7e8b82;margin-top:7px;display:flex;align-items:center;justify-content:space-between;gap:5px}.order-price{color:#52685a;font-weight:550}.order-id{font:9px var(--mono);color:#a0aba2}.tag{font-size:10px;background:#e7ede5;color:#778b79;padding:2px 6px;border-radius:6px}.account{padding-top:4px}.account summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;font-size:12px}.account summary:before{content:'林';display:grid;place-items:center;height:33px;width:33px;border-radius:50%;background:#e6dfd1;color:#9a8059}.account[data-person='陈'] summary:before{content:'陈';background:#e8e1ee;color:#8d779c}.account[data-person='周'] summary:before{content:'周';background:#dee8ee;color:#7191a2}.account summary:after{content:'⌄';margin-left:auto;color:#97a194}.user-list{display:flex;flex-direction:column;gap:5px;margin-top:12px}.user-list .user{display:flex;align-items:center;gap:10px;padding:9px;border-radius:12px;text-align:left}.user-list .user.active{background:#fff9}.avatar{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#e4e8df;color:#6d846f;font-size:11px}.u-main{display:flex;flex-direction:column;gap:4px}.u-main b{font-size:12px;font-weight:500}.u-main small{font-size:10px;color:var(--muted)}.sidebar-foot{font-size:10px;color:#99a297;margin-top:-10px;padding-left:4px;line-height:1.8}.quick-list{display:none}
+.main{display:flex;flex-direction:column;min-width:0;min-height:0;height:calc(100dvh - 28px);background:radial-gradient(ellipse at 50% 0,#f7faf5 0,transparent 55%),#fff;border-radius:26px;box-shadow:0 4px 32px #4c624305;overflow:hidden}.topbar{height:72px;flex:none;padding:0 30px;display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar-title{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550}.header-sub{font-size:11px;color:#96a08f;font-weight:400;margin-left:5px}.topbar-actions{display:flex;align-items:center;gap:14px}.session-chip{display:none}.mode-pill{font-size:10px;color:#90a08c;display:flex;align-items:center;gap:6px;white-space:nowrap}.mode-pill:before{content:'';width:5px;height:5px;border-radius:50%;background:#72ab8b}.mode-pill.mock:before{background:#c7aa6b}.ghost{font-size:11px;color:#80927e;padding:8px 11px;border-radius:12px}.ghost[aria-pressed=true]{background:#f0f4ed}.menu-btn{display:none}.chat{flex:1;min-height:0;overflow:auto;padding:22px max(30px,calc((100% - 760px)/2));scrollbar-width:thin;scrollbar-color:#e4eae1 transparent}.welcome{max-width:650px;margin:clamp(12px,4vh,45px) auto 20px;text-align:center}.welcome-symbol{display:grid;place-items:center;width:70px;height:70px;margin:0 auto 22px;border-radius:25px;background:#e8f0df;color:#6a8961;transform:rotate(-7deg)}.welcome-symbol svg{width:39px;height:39px;transform:rotate(7deg)}.eyebrow{font-size:12px;color:#94a18d;margin-bottom:12px;letter-spacing:1px}.welcome h2{font-size:29px;letter-spacing:.2px;font-weight:600;line-height:1.5;margin:0 0 12px}.welcome p{font-size:13px;line-height:1.9;color:#8e9b8b;margin:0}.suggest{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;max-width:550px;margin:27px auto 0}.suggest button{display:flex;align-items:center;gap:12px;border-radius:17px;padding:17px 16px;background:#f5f7f1;text-align:left;transition:transform .18s,background .18s}.suggest button:nth-child(2){background:#faf4eb}.suggest button:nth-child(3){background:#f1f5f8}.suggest button:nth-child(4){background:#f7f1f2}.suggest button:hover{transform:translateY(-2px);filter:brightness(.98)}.suggest .sicon{font-size:24px;color:#82967b;width:26px;text-align:center}.suggest button:nth-child(2) .sicon{color:#b59b75}.suggest button:nth-child(3) .sicon{color:#8b9fae}.suggest button:nth-child(4) .sicon{color:#b496a0}.suggest b{display:block;font-size:12px;font-weight:550}.suggest small{display:block;font-size:10px;color:#98a18f;margin-top:6px}.suggest .sarrow{margin-left:auto;color:#b7c0b0;font-size:13px}
+.msg{max-width:760px;margin:0 auto 28px}.msg.user{display:flex;flex-direction:column;align-items:flex-end}.msg.user .bubble{background:#eaf3e8;border-radius:20px 20px 6px 20px;padding:15px 19px;max-width:88%;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.msg-head{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:500;margin-bottom:13px}.msg-time{color:#aeb7a9;font-size:10px;font-weight:400}.msg.user .msg-head{margin-top:8px;margin-bottom:0;font-size:10px;color:#96a58c}.bot-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:11px;background:#e9f0e3;color:#7c976b}.bot-dot:before{content:'禾';font-size:14px}.assistant .bubble{margin-left:39px}.answer{font-size:14px;line-height:1.95;overflow-wrap:anywhere}.answer p{margin:0 0 10px}.answer ul{padding-left:20px;margin:8px 0}.answer .gap{height:7px}.cite{font-size:10px;color:#6b9272;background:#f0f6ec;padding:2px 5px;border-radius:6px}.thinking{font-size:12px;color:#a1ad97}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chip{font-size:10px;padding:5px 8px;border-radius:9px;color:#70927b;background:#f0f6ed}.chip.block{background:#fff2ef;color:#b97866}.chip.handoff{background:#fbf5e8;color:#ae9369}.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;color:#b1baa9;font-size:9px}.trace{color:#b1baa9}.error-box{color:var(--red);background:#fff3f1;padding:13px;border-radius:12px;font-size:12px;line-height:1.8}.copy-answer{font-size:10px;color:#91a187;padding:5px 0;margin-top:8px}.message-images{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.message-images a{display:block}.message-images img{width:100px;height:90px;object-fit:cover;border-radius:12px}.message-images-label{font-size:10px;color:#85957b;margin-top:10px}
+.process{border-radius:15px;background:#f7f9f4;margin-bottom:18px;overflow:hidden}.process>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 15px;cursor:pointer;font-size:12px;color:#79906e}.process>summary::-webkit-details-marker,.tool-step>summary::-webkit-details-marker{display:none}.process>summary:after{content:'⌄';font-size:14px}.process:not([open])>summary:after{transform:rotate(-90deg)}.process-dot{width:6px;height:6px;border-radius:50%;background:#9eaf8c}.process.running .process-dot,.tool-step.running:before{animation:pulse 1.5s infinite}.process.done .process-dot{background:#77ab87}.process.failed .process-dot{background:#bc8580}.process-label{font-weight:500}.process-status{font-size:10px;color:#a2af98;margin-left:auto}.process-body{padding:0 17px 15px 24px}.process-phase{font-size:11px;line-height:1.8;color:#98a88b;margin-bottom:11px}.tool-step{position:relative;border-left:1px solid #dde6d4;padding:0 0 13px 17px}.tool-step:last-child{padding-bottom:2px}.tool-step:before{content:'';position:absolute;left:-4px;top:7px;width:7px;height:7px;background:#a0b58f;border-radius:50%;outline:4px solid #f7f9f4}.tool-step.failed:before{background:#c59288}.tool-step>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;font-size:12px;color:#718768;line-height:22px}.tool-state{font-size:10px;margin-left:auto;color:#9aaa8e}.tool-step.failed .tool-state{color:var(--red)}.tool-summary{font-size:11px;line-height:1.8;color:#91a083;margin-top:4px;overflow-wrap:anywhere}.tool-detail{background:#fff;border-radius:10px;padding:10px 12px;margin-top:9px;font-size:10px;color:#99a68e}.tool-detail pre{font:11px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#78856f;max-height:200px;overflow:auto;margin:5px 0 10px}.records-hidden .process{display:none}
+.composer-wrap{flex:none;padding:13px max(30px,calc((100% - 760px)/2)) 19px}.composer{background:#fff;border:1px solid #e3eadf;border-radius:24px;padding:17px 18px 13px;box-shadow:0 7px 30px #5264440b;transition:border-color .18s,box-shadow .18s}.composer:focus-within,.composer.dragging{border-color:#a9c2a0;box-shadow:0 6px 30px #668b4910}.composer.dragging{background:#f6fbf2}.composer textarea{width:100%;border:0;outline:none;resize:none;min-height:52px;max-height:140px;line-height:1.8;padding:3px 2px 10px;background:transparent;font-size:14px}.composer textarea::placeholder{color:#a5b19b}.composer-actions{display:flex;align-items:center;gap:10px}.attachment-toggle{font-size:12px;color:#8a9b7d;border-radius:10px;padding:6px 8px;display:flex;align-items:center;gap:5px}.attachment-toggle:hover{background:#f2f6ee}.send{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;background:#648b57;color:#fff;margin-left:auto;transition:background .18s,transform .18s}.send:hover{background:#517748;transform:translateY(-1px)}.send svg{width:18px;height:18px}.composer-hint{display:flex;justify-content:space-between;padding:11px 4px 0;font-size:10px;color:#acb6a3}.composer-context{display:flex;align-items:center;gap:10px;background:#f5f8f0;padding:8px 10px;border-radius:14px;margin-bottom:12px}.context-thumb{height:39px;width:39px;border-radius:10px;object-fit:cover;background:#e8eddf}.context-info{min-width:0;flex:1}.context-title{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.context-note{font-size:10px;color:#9da88f;margin-top:4px}.context-remove{font-size:17px;color:#9bab90;padding:4px 8px}.image-drawer{margin:0 0 7px}.image-order-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px;color:#8a9c7c}.image-order-row input{min-width:0;flex:1;border:0;background:#f5f8f0;border-radius:10px;padding:8px 10px;outline:none;font-size:11px}.image-preview{display:flex;gap:9px;flex-wrap:wrap;padding:4px 0}.attachment{position:relative;margin:0;width:75px}.attachment img{display:block;width:75px;height:65px;border-radius:12px;object-fit:cover;background:#eef2e7}.attachment figcaption{font-size:9px;color:#8e9e80;text-align:center;padding-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attachment-remove{position:absolute;right:-5px;top:-5px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#718663;box-shadow:0 2px 8px #52644420;font-size:13px}.image-status{font-size:11px;color:#96a58a;line-height:1.7;max-height:52px;overflow:auto}.image-status:empty{display:none}.mobile-shade{display:none}@keyframes pulse{50%{opacity:.35}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:1050px){.shell{grid-template-columns:248px 1fr}.sidebar{padding-left:15px;padding-right:13px}.order-thumb{width:45px;height:53px}.order{gap:9px;padding:11px 7px}.topbar{padding:0 24px}.header-sub{display:none}.welcome h2{font-size:25px}.suggest button{padding:15px 13px}.suggest small{font-size:9px}}
+@media(max-width:700px){.shell{display:block;padding:0}.main{height:100dvh;border-radius:0}.sidebar{display:none}.sidebar.mobile-open{display:flex;position:fixed;inset:0 auto 0 0;width:280px;z-index:30;background:#f1f3ed;padding:27px 18px 17px;box-shadow:8px 0 30px #35443720}.mobile-shade.open{display:block;position:fixed;inset:0;background:#30442e30;z-index:25}.menu-btn{display:inline-flex;font-size:18px;color:#809473;padding:0}.topbar{height:61px;padding:0 17px}.topbar-title{font-size:12px;gap:8px}.topbar-actions{gap:5px}.mode-pill{font-size:9px}.ghost{font-size:10px;padding:6px 8px}.chat{padding:20px 20px}.welcome{margin:20px auto}.welcome-symbol{width:58px;height:58px;margin-bottom:19px;border-radius:21px}.welcome h2{font-size:23px}.welcome p{font-size:12px}.suggest{gap:9px;margin-top:22px}.suggest button{padding:15px 10px;gap:7px}.suggest b{font-size:11px}.suggest small{display:none}.suggest .sicon{width:20px;font-size:20px}.suggest .sarrow{display:none}.composer-wrap{padding:10px 13px 14px}.composer{border-radius:21px;padding:14px 14px 11px}.composer-hint{font-size:9px}.composer-hint span:last-child{display:none}.assistant .bubble{margin-left:0}.msg.user .bubble{max-width:95%}.process-status{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+@media(max-height:800px) and (min-width:701px){.welcome{margin:4px auto 12px}.welcome-symbol{width:48px;height:48px;border-radius:18px;margin-bottom:12px}.welcome-symbol svg{width:29px;height:29px}.eyebrow{display:none}.welcome h2{font-size:25px;margin-bottom:8px}.welcome p{font-size:12px}.suggest{margin-top:20px;gap:10px}.suggest button{padding:14px}.suggest small{margin-top:4px}}
+</style>
+<style>
+.order-select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:14px var(--sans);padding:10px 30px 10px 10px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23536b60' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.order-browser{min-height:60px;overflow:auto;flex:1}.order-browser>summary{cursor:pointer;padding:8px 2px;font-size:14px}.order-browser .order-list{overflow:visible}.scenario-card{flex-shrink:0;background:#fff;border:1px solid var(--line);padding:12px;border-radius:8px;font-size:13px;line-height:1.65;max-height:34vh;overflow:auto}.scenario-card strong{font-size:14px}.scenario-card p{margin:8px 0;color:#53645b}.scenario-card summary{cursor:pointer}.scenario-card button{font-size:14px;background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin-top:8px}.demo-date{font-size:12px;color:#69766d;line-height:1.6}.records-dialog{width:min(760px,calc(100vw - 28px));max-height:85dvh;padding:24px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:#fff;overflow:auto;box-shadow:0 16px 80px #1d332a30}.records-dialog::backdrop{background:#20332b55}.records-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px}.records-dialog h2{font-size:20px;margin:0}.records-dialog header button{font-size:24px;padding:5px 12px}.records-note,.records-empty p{font-size:14px;color:#65746b;line-height:1.8}.records-empty{padding:40px 12px;text-align:center}.records-dialog h3{font-size:14px;margin-top:24px}.records-dialog .process{border:1px solid var(--line)}.records-dialog .process summary,.records-dialog .tool-summary{font-size:14px;color:#3d584a}.records-dialog .process-phase,.records-dialog .tool-state,.records-dialog .process-status{font-size:12px;color:#627565}.records-dialog pre{color:#3d584a}.order-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="mobile-shade" id="mobileShade"></div>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V14M16 20C6 21 4 13 5 8c8-1 12 4 11 12ZM16 16C15 7 22 3 28 4c1 7-4 13-12 12Z"/><path d="m9 12 7 8m7-11-7 7"/></svg></div>
+      <div>
+        <div class="brand-name">拾光小店</div>
+        <div class="brand-sub">用心照顾每一份日常</div>
+      </div>
+
+    </div>
+
+    <button class="new-chat" id="newChat">＋ 和小禾聊聊</button>
+    <div class="side-block grow">
+      <div class="side-label">最近的购买 <span id="orderCount"></span></div>
+      <label for="orderSelect" class="side-label">选择咨询订单</label>
+      <select id="orderSelect" class="order-select"><option value="">请选择一笔订单</option></select>
+      <div id="scenarioCard" class="scenario-card hidden"><strong id="scenarioTitle"></strong><p id="scenarioFacts"></p><details><summary>测试预期</summary><p id="scenarioExpected"></p></details><button id="useScenario" type="button">填入测试问题</button></div>
+      <details class="order-browser" open><summary>浏览全部订单</summary><input class="order-search" id="orderSearch" aria-label="搜索订单" placeholder="找找商品或订单号…"><div class="order-list" id="orderList"></div></details>
+      <small id="demoDate" class="demo-date"></small>
+    </div>
+
+    <details class="account"><summary id="accountLabel">林晓 · 我的账户</summary>
+
+      <div class="user-list" id="userList">
+        <button class="user active" data-user="U1001">
+          <span class="avatar av1">林</span>
+          <span class="u-main"><b>林晓</b><small>日常好物收藏家</small></span>
+        </button>
+        <button class="user" data-user="U1002">
+          <span class="avatar av2">陈</span>
+          <span class="u-main"><b>陈悦</b><small>小店的老朋友</small></span>
+        </button>
+        <button class="user" data-user="U1003">
+          <span class="avatar av3">周</span>
+          <span class="u-main"><b>周屿</b><small>运动与生活爱好者</small></span>
+        </button>
+      </div>
+    </details>
+
+
+    <div class="sidebar-foot">演示小店 · 商品图仅作款式参考</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button class="menu-btn" id="menuBtn" aria-label="打开订单侧栏">☰</button> 小禾 · 售后助手<span class="header-sub">有问题，我们一起解决</span>
+        <span class="session-chip" id="sessionChip">新会话</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="mode-pill" id="modePill">连接中</span>
+        <button class="ghost" id="toggleRecords" aria-haspopup="dialog" aria-controls="recordsDialog" aria-expanded="false">☷ 处理记录</button>
+      </div>
+    </header>
+
+    <div class="chat" id="chat">
+      <section class="welcome" id="welcome">
+        <div class="welcome-symbol"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V14M16 20C6 21 4 13 5 8c8-1 12 4 11 12ZM16 16C15 7 22 3 28 4c1 7-4 13-12 12Z"/><path d="m9 12 7 8m7-11-7 7"/></svg></div><div class="eyebrow">每一件小事，都值得被照顾</div>
+        <h2><span id="greetingName">林晓</span>，今天有什么可以帮你？</h2>
+        <p>退换、物流，或是收到商品的小困扰。<br>选一笔订单，慢慢说，也可以发张照片给我。</p>
+        <div class="suggest">
+          <button data-q="七天无理由退货需要满足什么条件？"><span class="sicon">↶</span><span><b>想退一件商品</b><small>退货时效、拆封与商品状态</small></span><span class="sarrow">↗</span></button>
+          <button data-q="商品收到时有破损，售后需要提供哪些凭证？"><span class="sicon">◇</span><span><b>收到的商品有问题</b><small>质量问题与图片凭证</small></span><span class="sarrow">↗</span></button>
+          <button data-q="价保申请有什么条件？"><span class="sicon">⌁</span><span><b>看看能不能补差价</b><small>降价后的差价申请</small></span><span class="sarrow">↗</span></button>
+          <button data-q="运费险怎么理赔，能赔多少？"><span class="sicon">♧</span><span><b>退回去的运费呢</b><small>退回运费与理赔条件</small></span><span class="sarrow">↗</span></button>
+        </div>
+      </section>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="composer-context hidden" id="orderContext"><img class="context-thumb" id="contextThumb" alt="商品参考图"><div class="context-info"><div class="context-title" id="contextTitle"></div><div class="context-note" id="contextNote"></div></div><button class="context-remove" id="clearOrder" aria-label="取消当前订单">×</button></div>
+        <div id="imagePanel" class="image-drawer hidden">
+          <div id="imagePreview" class="image-preview"></div>
+          <div id="imageStatus" class="image-status" role="status"></div>
+          <label class="image-order-row hidden" id="imageOrderRow">对应订单 <input id="imageOrder" placeholder="填写订单号" aria-label="图片对应订单号"></label>
+        </div>
+        <input id="imageFiles" class="hidden" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+        <textarea id="input" rows="2" aria-label="售后问题" placeholder="说说遇到了什么，也可以粘贴或拖入照片…"></textarea>
+        <div class="composer-actions"><button class="attachment-toggle" id="attachBtn" title="添加图片，也支持粘贴或拖入" aria-label="添加图片">＋ 添加照片</button>
+        <button class="send" id="sendBtn" aria-label="发送消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button></div>
+      </div>
+      <div class="composer-hint"><span>Enter 发送 · Shift + Enter 换行</span><span>小禾会结合订单和照片一起核实</span></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  const state = {
+    user: "U1001",
+    sessionId: newSessionId(),
+    busy: false,
+    lastTrace: null,
+    activeOrder: "",
+    showRecords: true,
+    orders: [],
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const chat = $("chat");
+  const input = $("input");
+  const sendBtn = $("sendBtn");
+  const welcome = $("welcome");
+  const welcomeHTML = welcome ? welcome.outerHTML : "";
+  const modePill = $("modePill");
+  const sessionChip = $("sessionChip");
+
+  function newSessionId() {
+    return "s-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  let pendingImages = [], linkedImages = [], imageLoadVersion = 0, showLinkedPreview = true;
+  const imageUrl = (oid, eid) => `/api/evidence/order/${encodeURIComponent(oid)}/${encodeURIComponent(eid)}?user_id=${encodeURIComponent(state.user)}`;
+  function imageNotice(message) { $('imageStatus').textContent = message; showImages(true); }
+  function renderImages() {
+    const tray = $('imagePreview'); tray.replaceChildren();
+    const entries = [...(showLinkedPreview || pendingImages.length ? linkedImages.map(item => ({...item, linked:true})) : []), ...pendingImages];
+    for (const item of entries) {
+      const figure = document.createElement('figure'); figure.className = 'attachment';
+       const img = document.createElement('img'); img.src = item.url; img.alt = item.linked ? '已关联的售后凭证，点击查看大图' : item.file.name;
+      const caption = document.createElement('figcaption'); caption.textContent = item.linked ? '已关联凭证' : item.file.name;
+       const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener';link.append(img);figure.append(link, caption);
+      if (!item.linked) {
+        const remove = document.createElement('button'); remove.type='button'; remove.className='attachment-remove';
+        remove.textContent='×'; remove.setAttribute('aria-label','移除图片 '+item.file.name); remove.disabled=state.busy;
+        remove.onclick=()=>{if(state.busy)return; URL.revokeObjectURL(item.url); pendingImages=pendingImages.filter(i=>i!==item); renderImages(); $('imageStatus').textContent='';};
+        figure.append(remove);
+      }
+      tray.append(figure);
+    }
+    showImages(entries.length>0 || !!$('imageStatus').textContent);
+  }
+  function clearImages() {
+    imageLoadVersion++;
+    pendingImages.forEach(item=>URL.revokeObjectURL(item.url)); pendingImages=[]; linkedImages=[];showLinkedPreview=true;
+    $('imageFiles').value=''; $('imageOrder').value=''; $('imageStatus').textContent='';
+    renderImages();
+  }
+  function queueImages(files) {
+    if(state.busy)return;
+    const incoming=Array.from(files);
+    if(!incoming.length)return;
+    if(incoming.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size>8*1024*1024)) {
+      imageNotice('请选择 JPG、PNG 或 WebP 图片，每张不超过 8 MB。'); return;
+    }
+    if(incoming.length+pendingImages.length+linkedImages.length>4){imageNotice('每个订单最多 4 张凭证，请减少图片后再试。');return;}
+    pendingImages.push(...incoming.map(file=>({file,url:URL.createObjectURL(file)})));
+    $('imageStatus').textContent=state.activeOrder ? '图片会和这条消息一起发送。' : '请先选择左侧订单，或在下方填写图片对应的订单号。';
+    renderImages();
+  }
+  $('imageFiles').addEventListener('change',()=>{queueImages($('imageFiles').files);$('imageFiles').value='';});
+  input.addEventListener('paste',event=>{
+    const files=Array.from(event.clipboardData?.items||[]).filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);
+    if(files.length){event.preventDefault();queueImages(files);}
+  });
+  const composer=document.querySelector('.composer');
+  composer.addEventListener('dragover',event=>{event.preventDefault();if(!state.busy)composer.classList.add('dragging');});
+  composer.addEventListener('dragleave',event=>{if(!composer.contains(event.relatedTarget))composer.classList.remove('dragging');});
+  composer.addEventListener('drop',event=>{event.preventDefault();composer.classList.remove('dragging');queueImages(event.dataTransfer.files);});
+  function readBase64(file) {
+    return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('图片读取失败'));reader.readAsDataURL(file);});
+  }
+  async function postImage(path,body) {
+    const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    let result;
+    try { result=await response.json(); } catch (_) { throw new Error('图片服务暂时不可用，请稍后重试（HTTP '+response.status+'）'); }
+    if(!response.ok||!result.ok)throw new Error(result.detail?.message||result.message||'图片上传失败，请检查订单号和文件');
+    return result.data;
+  }
+  async function loadOrderImages(orderId) {
+    const version=++imageLoadVersion, user=state.user;
+    const response=await fetch(`/api/evidence/order/${encodeURIComponent(orderId)}?user_id=${encodeURIComponent(user)}`);
+    let result;
+    try { result=await response.json(); } catch (_) { throw new Error('订单图片读取失败，请稍后重试（HTTP '+response.status+'）'); }
+    if(version!==imageLoadVersion || user!==state.user || state.activeOrder!==orderId)return;
+    if(!response.ok||!result.ok)throw new Error(result.detail?.message||'订单图片读取失败');
+    linkedImages=result.data.images.map(record=>({...record,url:imageUrl(orderId,record.evidence_id)}));showLinkedPreview=true;
+    renderImages();
+  }
+  $('imageOrder').addEventListener('change',()=>{
+    if(state.busy)return;
+    const id=$('imageOrder').value.trim().toUpperCase();
+    selectOrder(id); linkedImages=[];
+    if(id)loadOrderImages(id).catch(error=>imageNotice(error.message));
+  });
+
+
+  function escapeHtml(text) {
+    return String(text).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+
+  function renderRich(text) {
+    const lines = escapeHtml(text).split(/\n/);
+    let html = "";
+    let inList = false;
+    const inline = (s) => s
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+      .replace(/【(P-[A-Z]{3}-\d{3})】/g, '<span class="cite">【$1】</span>');
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (/^[-•]\s+/.test(line)) {
+        if (!inList) { html += "<ul>"; inList = true; }
+        html += "<li>" + inline(line.replace(/^[-•]\s+/, "")) + "</li>";
+      } else {
+        if (inList) { html += "</ul>"; inList = false; }
+        if (!line) { html += '<div class="gap"></div>'; continue; }
+        html += "<p>" + inline(line) + "</p>";
+      }
+    }
+    if (inList) html += "</ul>";
+    return html || "<p></p>";
+  }
+
+  function timeLabel() {
+    return new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function scrollIfNearBottom() {
+    const gap = chat.scrollHeight - chat.scrollTop - chat.clientHeight;
+    if (gap < 220) chat.scrollTop = chat.scrollHeight;
+  }
+
+  function hideWelcome() {
+    chat.querySelector("#welcome")?.remove();
+  }
+
+  function appendUser(text, pictures = []) {
+    hideWelcome();
+    const wrap = document.createElement("div");
+    wrap.className = "msg user";
+    wrap.innerHTML = `<div class="bubble"></div><div class="msg-head"><span>你</span><span class="msg-time">${timeLabel()}</span></div>`;
+    wrap.querySelector(".bubble").textContent = text;
+    if(pictures.length){
+      const label=document.createElement('div');label.className='message-images-label';label.textContent='本次订单的图片凭证';
+      const images=document.createElement('div');images.className='message-images';
+      for(const picture of pictures){const link=document.createElement('a');link.href=picture.url;link.target='_blank';link.rel='noopener';const img=document.createElement('img');img.src=picture.url;img.alt='用户上传的订单凭证';link.append(img);images.append(link);}
+      wrap.querySelector('.bubble').append(label,images);
+    }
+    chat.appendChild(wrap);
+    scrollIfNearBottom();
+    return wrap;
+  }
+
+  function appendAssistant() {
+    hideWelcome();
+    const wrap = document.createElement("div");
+    wrap.className = "msg assistant";
+    wrap.innerHTML = `
+      <div class="msg-head"><span class="bot-dot"></span><span>小禾</span><span class="msg-time">${timeLabel()}</span></div>
+      <div class="bubble">
+        <details class="process running" open>
+          <summary><span class="process-dot"></span><span class="process-label">处理过程</span><span class="process-status">正在连接 · 0s</span></summary>
+          <div class="process-body"><div class="process-phase">正在发送你的问题…</div><div class="tool-steps"></div></div>
+        </details>
+        <div class="answer"><span class="thinking">答复将在处理完成后显示。</span></div>
+        <div class="chips hidden"></div>
+        <div class="meta hidden"></div>
+      </div>`;
+    chat.appendChild(wrap);
+    scrollIfNearBottom();
+    const view = {
+      root: wrap,
+      process: wrap.querySelector(".process"),
+      processStatus: wrap.querySelector(".process-status"),
+      processPhase: wrap.querySelector(".process-phase"),
+      toolSteps: [],
+      started: Date.now(),
+      stageLabel: "正在连接",
+      finished: false,
+      timer: null,
+      setStage(label, description) {
+        if (this.finished) return;
+        this.stageLabel = label;
+        this.processPhase.textContent = description;
+        this.updateElapsed();
+      },
+      updateElapsed() {
+        if (!this.finished) this.processStatus.textContent = this.stageLabel + " · " + Math.round((Date.now()-this.started)/1000) + "s";
+      },
+      toolStart(data) {
+        const labels = { query_order:"读取订单与关联图片", query_logistics:"查询物流轨迹", check_after_sale_eligibility:"核验售后条件与退款金额", create_after_sale_ticket:"提交售后工单", transfer_to_human:"转交人工复核", assess_damage_images:"记录图片判断与依据" };
+        const row = document.createElement("details"); row.className="tool-step running";
+        row.innerHTML='<summary><span class="tool-label"></span><span class="tool-state">执行中</span></summary><div class="tool-summary"></div><div class="tool-detail">调用工具<pre class="tool-name"></pre>输入参数<pre class="tool-args"></pre>执行结果<pre class="tool-result">等待返回…</pre></div>';
+        row.querySelector(".tool-label").textContent=labels[data.name]||data.name;
+        row.querySelector(".tool-name").textContent=data.name;
+        row.querySelector(".tool-args").textContent=JSON.stringify(data.args||{},null,2);
+        this.root.querySelector(".tool-steps").appendChild(row);
+        this.toolSteps.push({name:data.name,row,done:false});
+        this.setStage("正在执行", labels[data.name]||data.name);
+        scrollIfNearBottom();
+      },
+      toolEnd(data, existingStep=null) {
+        let step=existingStep||[...this.toolSteps].reverse().find(item=>item.name===data.name&&!item.done);
+        if(!step){this.toolStart(data);step=this.toolSteps[this.toolSteps.length-1];}
+        step.done=true;step.row.className="tool-step "+(data.ok?"success":"failed");
+        step.row.querySelector(".tool-state").textContent=(data.ok?"完成":"失败")+" · "+Math.round(data.latency_ms||0)+"ms";
+        let preview=data.preview||"", summary=data.ok?"执行结果已返回，可展开查看。":"工具未通过校验或执行失败。";
+        try {
+          const result=JSON.parse(preview), d=result.data||{};
+          preview=JSON.stringify(result,null,2);
+          if(result.ok===false)summary=result.message||summary;
+          else if(d.decision)summary=d.decision+(d.max_refund?" · 最高可退 ¥"+d.max_refund:"");
+          else if(d.items)summary=d.items.map(i=>i.title).join("、")+" · "+d.status+" · 实付 ¥"+d.paid_amount;
+          else if(d.ticket_id)summary="工单 "+d.ticket_id+" · "+(d.status_label||d.status||"已转交");
+          else if(d.assessment)summary=d.notice||"图片判断已记录，需人工核实。";
+        } catch (_) {}
+        step.row.querySelector(".tool-summary").textContent=summary;
+        step.row.querySelector(".tool-result").textContent=preview;
+        this.setStage("模型处理中", "工具结果已返回，正在继续处理。");
+      },
+      fail(message) {
+        clearInterval(this.timer);this.finished=true;this.process.className="process failed";
+        this.processStatus.textContent="未完成";this.processPhase.textContent="处理未完成，已保留收到的执行记录。";
+        this.answer.innerHTML='<div class="error-box">'+escapeHtml(message)+'</div>';
+        for(const step of this.toolSteps.filter(item=>!item.done)){step.row.className="tool-step failed";step.row.querySelector(".tool-state").textContent="结果未返回";}
+      },
+      answer: wrap.querySelector(".answer"),
+      chips: wrap.querySelector(".chips"),
+      meta: wrap.querySelector(".meta"),
+      setThinking() {
+        this.answer.innerHTML = '<span class="thinking">答复将在处理完成后显示。</span>';
+        this.answer.dataset.streaming = "1";
+      },
+      clearThinking() {
+        if (this.answer.dataset.streaming === "1") {
+          this.answer.textContent = "";
+          this.answer.dataset.streaming = "0";
+        }
+      },
+      appendToken(text) {
+        this.setStage("正在生成答复", "正在整理本次处理结果。");
+        this.clearThinking();
+        this.answer.textContent += text;
+        scrollIfNearBottom();
+      },
+      reset() {
+        this.answer.textContent = "";
+        this.answer.dataset.streaming = "0";
+      },
+      addChip(text, kind) {
+        this.chips.classList.remove("hidden");
+        const chip = document.createElement("span");
+        chip.className = "chip" + (kind ? " " + kind : "");
+        chip.textContent = text;
+        if (kind === "block") chip.title = "已被确定性护栏拦截，未向用户输出";
+        this.chips.appendChild(chip);
+      },
+      finish(data) {
+        clearInterval(this.timer);
+        const runs=data.tool_runs||[];
+        if(this.toolSteps.length!==runs.length){this.root.querySelector(".tool-steps").replaceChildren();this.toolSteps=[];for(const run of runs){this.toolStart(run);this.toolEnd(run);}}
+        if(data.trace_id) {
+          fetch("/api/trace/"+encodeURIComponent(data.trace_id)).then(response=>{
+            if(!response.ok)throw new Error("Trace unavailable"); return response.json();
+          }).then(trace=>{
+            const calls=(trace.events||[]).filter(event=>event.event==="tool_call");
+            calls.forEach((call,index)=>{
+              const step=this.toolSteps[index];
+              if(step&&step.name===call.name)this.toolEnd({name:call.name,ok:call.ok,latency_ms:call.latency_ms,preview:JSON.stringify(call.result)},step);
+            });
+          }).catch(()=>{});
+        }
+        this.finished=true;this.process.className="process "+(data.model_error?"failed":"done");
+        this.processStatus.textContent=(data.model_error?"模型调用失败":data.blocked_input?"已拦截":"已完成")+" · "+((data.metrics?.latency_ms||0)/1000).toFixed(1)+"s";
+        this.processPhase.textContent=data.model_error?"模型未返回判断。":data.blocked_input?"输入未通过校验，处理已停止。":runs.length?`完成 ${runs.length} 次工具调用，依据执行结果生成答复。`:"本次直接依据已提供的通用规则答复，未调用业务工具。";
+        this.answer.innerHTML = renderRich(data.answer || "");
+        this.answer.dataset.streaming = "0";
+        this.renderMeta(data.metrics || {}, data.trace_id);
+        const chips = data.violations || [];
+        if (data.blocked_input) this.addChip("输入已拦截", "block");
+        if (data.repaired) this.addChip("护栏已修复", "");
+        if (data.handoff) this.addChip("已转人工", "handoff");
+        if (data.model_error) this.addChip("模型调用失败，未获得判断", "block");
+        const blocks = chips.filter((v) => v.severity === "block");
+        if (blocks.length && !data.repaired) {
+          this.addChip("护栏拦截 · " + blocks[0].code, "block");
+        }
+        scrollIfNearBottom();
+      },
+      renderMeta(metrics, traceId) {
+        const cost = Number(metrics.cost_cny || 0);
+        this.meta.classList.remove("hidden");
+        this.meta.innerHTML = `
+          <span>${metrics.steps || 0} 步</span>
+          <span title="${metrics.usage_estimated ? "流式模式按字符估算 token" : "接口返回的实际用量"}">${metrics.usage_estimated ? "≈" : ""}${(metrics.total_tokens || 0).toLocaleString("zh-CN")} tokens</span>
+          <span>${metrics.cost_known === false ? "费用未计量" : "¥" + cost.toFixed(4)}</span>
+          <span>${Math.round(metrics.latency_ms || 0)}ms</span>
+          <span class="trace" title="结构化轨迹：runtime/traces/${traceId || ""}.jsonl">trace ${String(traceId || "").slice(0, 6)}</span>`;
+      },
+    };
+    view.timer=setInterval(()=>view.updateElapsed(),1000);
+    return view;
+  }
+
+  async function send(text) {
+    if(state.busy)return;
+    let message=(text ?? input.value).trim();
+    if(!message && !pendingImages.length)return;
+    let orderId=message.match(/\b[A-Z]{2,4}\d{10,}\b/i)?.[0]?.toUpperCase() || state.activeOrder || $('imageOrder').value.trim().toUpperCase();
+    if(pendingImages.length && !orderId){imageNotice('给照片选一笔订单，或填写订单号，再一起发送。');$('imageOrder').focus();return;}
+    if(pendingImages.length && state.activeOrder && orderId!==state.activeOrder){imageNotice('消息里的订单与当前照片对应的订单不一致，请修改订单号后再发送。');return;}
+    if(!message)message='请结合这些照片和订单，帮我看看商品问题如何处理。';
+    if(orderId && !message.includes(orderId))message=`订单 ${orderId}：${message}`;
+    state.busy=true;sendBtn.disabled=true;$('attachBtn').disabled=true;$('imageOrder').disabled=true;input.readOnly=true;renderImages();
+    try {
+      if(orderId){selectOrder(orderId);await loadOrderImages(orderId);}
+      if(pendingImages.length+linkedImages.length>4)throw new Error('这个订单已有关联凭证，总共最多 4 张，请减少待发送图片。');
+      while(pendingImages.length){
+        const item=pendingImages[0];imageNotice(`正在上传照片，还剩 ${pendingImages.length} 张…`);
+        const record=await postImage('/api/evidence/upload',{user_id:state.user,order_id:orderId,image_base64:await readBase64(item.file)});
+        linkedImages.push({...record,url:imageUrl(orderId,record.evidence_id)});
+        pendingImages.shift();URL.revokeObjectURL(item.url);renderImages();
+      }
+    } catch(error){
+      imageNotice('未发送：'+error.message+' 已上传成功的照片会保留。');
+      state.busy=false;sendBtn.disabled=false;$('attachBtn').disabled=false;$('imageOrder').disabled=false;input.readOnly=false;renderImages();return;
+    }
+    $('imageStatus').textContent='';renderImages();
+    input.value='';input.style.height='auto';
+    appendUser(message,[...linkedImages]);showLinkedPreview=false;renderImages();
+    const view = appendAssistant();
+    view.setThinking();
+
+    try {
+      const res = await fetch("/api/chat/stream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, session_id: state.sessionId, user_id: state.user }),
+      });
+      if (!res.ok || !res.body) {
+        throw new Error("HTTP " + res.status);
+      }
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        buffer = buffer.replace(/\r\n/g,"\n");
+        let idx;
+        while ((idx = buffer.indexOf("\n\n")) >= 0) {
+          const raw = buffer.slice(0, idx);
+          buffer = buffer.slice(idx + 2);
+          dispatch(raw, view);
+        }
+      }
+      buffer += decoder.decode();
+      if(buffer.trim())dispatch(buffer,view);
+      reader.releaseLock();
+    } catch (err) {
+      view.fail("请求失败："+(err.message||String(err)));
+    } finally {
+      clearInterval(view.timer);
+      if(!view.finished)view.fail("连接已结束，但未收到最终结果。请核实处理记录后再尝试。");
+      state.busy = false;
+      sendBtn.disabled = false;
+      $("attachBtn").disabled=false;$("imageOrder").disabled=false;input.readOnly=false;renderImages();
+      input.focus();
+    }
+  }
+
+  function dispatch(raw, view) {
+    if (!raw.trim()) return;
+    let event = "message";
+    const dataLines = [];
+    for (const line of raw.split("\n")) {
+      if (line.startsWith("event:")) event = line.slice(6).trim();
+      else if (line.startsWith("data:")) dataLines.push(line.slice(5).trim());
+    }
+    let data = {};
+    try { data = dataLines.length ? JSON.parse(dataLines.join("\n")) : {}; } catch (_) { throw new Error("无法解析服务返回的事件数据"); }
+
+    if (event === "turn_start") {
+      view.setStage("模型处理中", "请求已接收，正在结合完整售后规则处理。");
+    } else if (event === "tool_start") {
+      view.toolStart(data);
+    } else if (event === "tool_end") {
+      view.toolEnd(data);
+    } else if (event === "token") {
+      view.appendToken(data.text || "");
+    } else if (event === "reset") {
+      view.reset();
+    } else if (event === "guardrail") {
+      const codes = (data.violations || []).map((v) => v.code).slice(0, 2).join(" / ");
+      view.addChip((data.stage === "input" ? "输入已拦截" : "护栏触发") + (codes ? " · " + codes : ""), "block");
+    } else if (event === "final") {
+      view.finish(data);
+      state.lastTrace = data.trace_id;
+      sessionChip.textContent = state.sessionId + " · trace " + String(data.trace_id || "").slice(0, 6);
+    } else if (event === "error") {
+      view.fail("服务异常："+(data.message||"未知错误"));
+    }
+  }
+
+  async function loadOrders() {
+    const list = $("orderList");
+    const user=state.user, select=$('orderSelect');
+    state.orders=[];select.disabled=true;select.replaceChildren(new Option('加载订单中…',''));
+    list.innerHTML = '<div class="order-meta" style="padding:8px 4px">加载中…</div>';
+    try {
+      const res = await fetch("/api/demo/orders?user_id=" + encodeURIComponent(state.user));
+      const data = await res.json();
+      if(user!==state.user)return;
+      if(!res.ok)throw new Error('订单读取失败');
+      list.innerHTML = "";
+      state.orders=data.orders.sort((a,b)=>(a.order_id.endsWith("00101")?-1:b.order_id.endsWith("00101")?1:0));
+      $("orderCount").textContent = data.orders.length + " 笔";
+      select.replaceChildren(new Option('请选择一笔订单',''));
+      for(const order of state.orders)select.add(new Option((order.scenario?'【'+order.scenario.title+'】':'')+order.title+' · '+order.order_id,order.order_id));
+      select.disabled=false;select.value=state.activeOrder;
+      $('demoDate').textContent='演示业务时间：'+String(data.demo_now||'').slice(0,10)+'（固定）';
+      for (const order of data.orders) {
+        const btn = document.createElement("button");
+        btn.className = "order";
+        btn.innerHTML = `<img class="order-thumb" alt="${order.evidence_thumbnail?'模拟售后凭证':'商品参考图'}" loading="lazy" src="${escapeHtml(order.evidence_thumbnail||order.product_image||fallbackImage)}"><span class="order-info"><span class="order-title" style="display:block">${escapeHtml(order.title)}</span><span class="order-spec" style="display:block">${escapeHtml(order.scenario?.title||order.spec||order.order_id)}</span><span class="order-meta"><span>${escapeHtml(order.status)}</span><span class="order-price">¥${Number(order.paid).toFixed(0)}</span></span></span>`;
+        btn.title=order.order_id+(order.evidence_thumbnail?' · 已关联模拟售后凭证':' · 商品图仅作款式参考');
+        btn.querySelector('img').onerror=event=>{event.target.onerror=null;event.target.src=fallbackImage;};
+        btn.dataset.orderId = order.order_id;
+        btn.addEventListener("click", () => {
+          chooseOrder(order.order_id);
+        });
+        list.appendChild(btn);
+      }
+    } catch (err) {
+      if(user!==state.user)return;
+      select.replaceChildren(new Option('订单加载失败，请刷新重试',''));
+      list.innerHTML = '<div class="error-box">订单加载失败</div>';
+    }
+  }
+
+  async function loadHealth() {
+    try {
+      const res = await fetch("/api/health");
+      const data = await res.json();
+      if (data.mode === "offline") {
+        modePill.textContent = "离线演示";
+        modePill.classList.add("mock");
+        modePill.title = "当前使用离线规则 Mock";
+      } else {
+        modePill.textContent = "Codex 在线模式";
+        modePill.title = "本地 Codex exec";
+      }
+    } catch (_) {
+      modePill.textContent = "未连接";
+      modePill.classList.add("mock");
+    }
+  }
+
+  function showWelcome() {
+    chat.innerHTML = welcomeHTML;
+    bindSuggestions(chat);
+    $("greetingName").textContent=document.querySelector(".user.active .u-main b").textContent;
+  }
+
+  function resetChat() {
+    state.sessionId = newSessionId();
+    state.lastTrace = null;
+    selectOrder(""); clearImages(); input.value="";
+    sessionChip.textContent = "新会话";
+    showWelcome();
+    input.focus();
+  }
+
+  const fallbackImage='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" rx="20" fill="#e8eddf"/><path d="m28 38 22-12 22 12v27L50 77 28 65Z M28 38l22 12 22-12M50 50v27" fill="none" stroke="#9aad8e" stroke-width="3" stroke-linejoin="round"/></svg>');
+  function showImages(open) {
+    $('imagePanel').classList.toggle('hidden',!open);
+    $('imageOrderRow').classList.toggle('hidden',state.orders.some(o=>o.order_id===state.activeOrder) || !pendingImages.length);
+  }
+  function selectOrder(id) {
+    state.activeOrder=id; $('imageOrder').value=id;
+    $('orderSelect').value=id;
+    const order=state.orders.find(o=>o.order_id===id);
+    const scenario=order?.scenario;
+    $('scenarioCard').classList.toggle('hidden',!scenario);
+    $('scenarioTitle').textContent=scenario?.title||'';
+    $('scenarioFacts').textContent=scenario?.facts||'';
+    $('scenarioExpected').textContent=scenario?.expected||'';
+    $('useScenario').disabled=!!scenario?.pending;
+    $('useScenario').textContent=scenario?.pending?'待实现：仅供数据核对':'填入测试问题';
+    $('orderContext').classList.toggle('hidden',!id);
+    $('contextTitle').textContent=order?.title||id;
+    $('contextNote').textContent=order?.evidence_thumbnail?'已关联模拟售后凭证 · 点击下方图片查看大图':'正在咨询这笔订单 · 商品图仅供参考';
+    $('contextThumb').alt=order?.evidence_thumbnail?'模拟售后凭证':'商品参考图';
+    $('contextThumb').src=order?.evidence_thumbnail||order?.product_image||fallbackImage;
+    $('contextThumb').onerror=()=>{$('contextThumb').onerror=null;$('contextThumb').src=fallbackImage;};
+    document.querySelectorAll('.order').forEach(el=>el.classList.toggle('active',el.dataset.orderId===id));
+    $('imageOrderRow').classList.toggle('hidden',!!order || !pendingImages.length);
+  }
+  function chooseOrder(id){
+    if(state.busy){$('orderSelect').value=state.activeOrder;return;}
+    if(pendingImages.length && state.activeOrder!==id){$('orderSelect').value=state.activeOrder;imageNotice('请先发送或移除待发送的照片，再切换订单。');return;}
+    clearImages();selectOrder(id);input.value='';input.placeholder=id?'关于这件商品，你遇到了什么问题？':'说说遇到了什么，也可以粘贴或拖入照片…';
+    if(id)loadOrderImages(id).catch(error=>imageNotice(error.message));
+    closeSidebar();input.focus();
+  }
+  $('orderSelect').onchange=()=>chooseOrder($('orderSelect').value);
+  $('useScenario').onclick=()=>{if(state.busy)return;const order=state.orders.find(o=>o.order_id===state.activeOrder);if(!order?.scenario||order.scenario.pending)return;input.value='订单 '+order.order_id+'：'+order.scenario.question;closeSidebar();input.focus();};
+  $('clearOrder').onclick=()=>{if(state.busy)return;if(pendingImages.length){imageNotice('请先发送或移除待发送的照片，再取消订单。');return;}clearImages();selectOrder('');input.placeholder='说说遇到了什么，也可以粘贴或拖入照片…';};
+  $('orderSearch').oninput=()=>{const q=$('orderSearch').value.trim().toLowerCase();document.querySelectorAll('.order').forEach(el=>{el.classList.toggle('hidden',!(el.textContent+el.dataset.orderId).toLowerCase().includes(q));});};
+  function closeSidebar(){ $("sidebar").classList.remove("mobile-open"); $("mobileShade").classList.remove("open"); }
+  $("menuBtn").onclick=()=>{ $("sidebar").classList.add("mobile-open"); $("mobileShade").classList.add("open"); };
+  $("mobileShade").onclick=closeSidebar;
+  $("attachBtn").onclick=()=>{if(!state.busy)$("imageFiles").click();};
+  const recordsDialog=document.createElement('dialog');
+  recordsDialog.id='recordsDialog';recordsDialog.className='records-dialog';recordsDialog.setAttribute('aria-labelledby','recordsTitle');
+  recordsDialog.innerHTML='<header><h2 id="recordsTitle">本次会话的处理记录</h2><button id="closeRecords" aria-label="关闭处理记录">×</button></header><p class="records-note">展开每一步可查看输入参数、执行结果和耗时。新建会话后，此处重新开始记录。</p><div id="recordsContent"></div>';
+  document.body.append(recordsDialog);
+  function syncRecords(){
+    if(!recordsDialog.open)return;
+    const content=$('recordsContent'), sources=[...chat.querySelectorAll('.process')];
+    if(!sources.length){content.innerHTML='<div class="records-empty"><strong>暂无处理记录</strong><p>选择一笔订单并发送问题后，这里会显示处理过程。</p></div>';return;}
+    const opened=[...content.querySelectorAll('details')].map(el=>el.open);
+    content.replaceChildren();
+    sources.forEach((source,index)=>{const section=document.createElement('section');const heading=document.createElement('h3');heading.textContent='第 '+(index+1)+' 次处理';const copy=source.cloneNode(true);copy.open=true;section.append(heading,copy);content.append(section);});
+    content.querySelectorAll('details').forEach((el,index)=>{if(index<opened.length)el.open=opened[index];});
+  }
+  new MutationObserver(syncRecords).observe(chat,{childList:true,subtree:true,characterData:true});
+  $('toggleRecords').onclick=()=>{recordsDialog.showModal();$('toggleRecords').setAttribute('aria-expanded','true');syncRecords();};
+  $('closeRecords').onclick=()=>recordsDialog.close();
+  recordsDialog.addEventListener('close',()=>{$('toggleRecords').setAttribute('aria-expanded','false');$('toggleRecords').focus();});
+  recordsDialog.addEventListener('click',event=>{if(event.target===recordsDialog){const r=recordsDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)recordsDialog.close();}});
+  // 绑定
+  sendBtn.addEventListener("click", () => send());
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      send();
+    }
+  });
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 140) + "px";
+  });
+
+  document.querySelectorAll(".user").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (state.busy) return;
+      document.querySelectorAll(".user").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.user = btn.dataset.user;
+      $("accountLabel").textContent=btn.querySelector(".u-main b").textContent+" · 我的账户";
+      document.querySelector(".account").open=false;
+      document.querySelector(".account").dataset.person=btn.querySelector(".u-main b").textContent[0];
+      $("orderSearch").value="";
+      clearImages(); selectOrder(""); input.value="";
+      state.sessionId = newSessionId();
+      state.lastTrace = null;
+      sessionChip.textContent = "新会话";
+      showWelcome();
+      loadOrders();
+    });
+  });
+
+  function bindSuggestions(scope) {
+    scope.querySelectorAll("[data-q]").forEach((el) => {
+      el.addEventListener("click", () => {if(state.busy)return; input.value=el.dataset.q;input.focus();});
+    });
+  }
+
+  document.querySelectorAll("#quickList [data-q], .suggest [data-q]").forEach((el) => {
+    el.addEventListener("click", () => {if(state.busy)return; input.value=el.dataset.q;input.focus();});
+  });
+
+  $("newChat").addEventListener("click", () => {
+    if (state.busy) return;
+    resetChat();
+  });
+
+  loadHealth();
+  loadOrders();
+  input.focus();
+})();
+</script>
+</body>
+</html>

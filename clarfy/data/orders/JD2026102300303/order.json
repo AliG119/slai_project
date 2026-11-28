@@ -1,0 +1,46 @@
+{
+  "order_id": "JD2026102300303",
+  "user_id": "U1002",
+  "platform": "京东",
+  "status": "已签收",
+  "items": [
+    {
+      "sku": "FRESH-CRAB-04",
+      "title": "秋日鲜蟹礼盒",
+      "category": "生鲜",
+      "qty": 1,
+      "unit_price": 128.0,
+      "spec": "鲜活配送 · 4 对装"
+    }
+  ],
+  "paid_amount": 128.0,
+  "shipping_fee": 0.0,
+  "shipping_insurance": false,
+  "created_at": "2026-10-22T09:12:00+08:00",
+  "paid_at": "2026-10-22T09:13:00+08:00",
+  "shipped_at": "2026-10-22T18:00:00+08:00",
+  "delivered_at": "2026-10-23T18:00:00+08:00",
+  "carrier": "京东物流",
+  "tracking_no": "JDV0008831026",
+  "condition": {
+    "activated": false,
+    "opened": true,
+    "used": false,
+    "sealed_broken": true
+  },
+  "invoice": {
+    "status": "未开",
+    "type": null
+  },
+  "warranty_months": 0,
+  "price_protection_days": 0,
+  "current_price": 128.0,
+  "after_sale": null,
+  "product_reference": {
+    "file": "product.jpg",
+    "source_url": "https://www.pexels.com/photo/close-up-photograph-of-fresh-crab-3640442/",
+    "author": "Jaradah Fish",
+    "license": "https://www.pexels.com/license/",
+    "purpose": "商品类目参考图，非实际款式承诺，非买家上传凭证"
+  }
+}
