@@ -52,10 +52,11 @@ class Settings:
     offline: bool
     max_history_messages: int
     auto_approve_limit: float
+    reasoning_effort: str = "low"
 
     @property
     def mode(self) -> str:
-        return "offline" if self.offline else "codex-exec"
+        return "offline" if self.offline else ("deepseek-flash" if os.getenv("DEEPSEEK_API_KEY") else "codex-exec")
 
 
 def load_settings() -> Settings:
@@ -64,7 +65,7 @@ def load_settings() -> Settings:
     runtime_dir = Path(os.getenv("CAREPILOT_RUNTIME", ROOT / "runtime"))
     return Settings(
         codex_executable=os.getenv("CODEX_EXECUTABLE", "codex"),
-        chat_model=os.getenv("CODEX_MODEL", ""),
+        chat_model=os.getenv("CODEX_MODEL", "").strip() or "gpt-6.2-sol",
         judge_model=os.getenv("CODEX_JUDGE_MODEL", ""),
         max_steps=int(os.getenv("AGENT_MAX_STEPS", "6")),
         temperature=float(os.getenv("AGENT_TEMPERATURE", "0.2")),
@@ -75,4 +76,5 @@ def load_settings() -> Settings:
         offline=offline,
         max_history_messages=int(os.getenv("MAX_HISTORY_MESSAGES", "12")),
         auto_approve_limit=500.0,
+        reasoning_effort=os.getenv("CODEX_REASONING_EFFORT", "low"),
     )

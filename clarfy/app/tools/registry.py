@@ -38,6 +38,19 @@ class ToolContext:
 ToolHandler = Callable[[dict[str, Any], ToolContext], dict[str, Any]]
 
 
+def state_view(order):
+    """用于演示和审计的实际业务状态，不包含测试预期或用户风控标签。"""
+    if order is None:
+        return None
+    image = order.get("image_assessment") or {}
+    return copy.deepcopy({
+        "order_id": order["order_id"], "order_status": order["status"],
+        "after_sale": order.get("after_sale"),
+        "image_reviewed": bool(image.get("model_evaluated")),
+        "image_risk_flags": image.get("risk_flags", []),
+    })
+
+
 @dataclass
 class Tool:
     name: str
@@ -95,6 +108,12 @@ class ToolRegistry:
         with ctx.orders.lock:
             ctx.validated = {}
             order, snapshot = None, None
+            audit_order = None
+            if name in {"create_after_sale_ticket", "assess_damage_images"} and isinstance(args, dict) and isinstance(args.get("order_id"), str):
+                candidate = ctx.orders.get(args["order_id"])
+                if candidate and candidate.get("user_id") == ctx.user_id:
+                    audit_order = candidate
+            before_state = state_view(audit_order)
             try:
                 validate_arguments(args, tool.parameters)
                 validator = VALIDATORS[name]
@@ -120,6 +139,8 @@ class ToolRegistry:
                           "message": f"工具执行失败：{type(exc).__name__}: {exc}"}
             finally:
                 ctx.validated = {}
+            if audit_order is not None:
+                result["state_change"] = {"before": before_state, "after": state_view(audit_order)}
         result.setdefault("tool", name)
         result["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
         return result

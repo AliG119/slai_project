@@ -58,6 +58,7 @@ def find_codex(executable: str = "codex") -> str | None:
 
 class CodexExecLLM:
     name = "codex-exec"
+    direct_decision = True
 
     def __init__(self, settings: Settings):
         self.settings = settings
@@ -99,6 +100,7 @@ class CodexExecLLM:
             selected_model = model or self.settings.chat_model
             if selected_model:
                 command += ["--model", selected_model]
+            command += ["-c", "model_reasoning_effort=" + json.dumps(self.settings.reasoning_effort)]
             for image in images or []:
                 image_path = Path(image).resolve(strict=True)
                 command += ["--image", str(image_path)]
@@ -122,7 +124,7 @@ class CodexExecLLM:
                                        creationflags=flags, timeout=10)
                     process.kill()
                     process.communicate()
-                    raise CodexExecError("Codex exec 超时，本次调用已终止。")
+                    raise CodexExecError(f"Codex exec 超时（单次调用上限 {self.settings.timeout:g} 秒，附图 {len(images or [])} 张），本次调用已终止。")
             except OSError as exc:
                 raise CodexExecError(f"无法启动 Codex exec：{exc}") from exc
             if process.returncode:
@@ -138,7 +140,7 @@ class CodexExecLLM:
         # JSON 完整解析后才发送正文，不将工具 JSON 当成回答流给用户。
         if on_token and message.get("content") and not message.get("tool_calls"):
             on_token(message["content"])
-        return ChatResult(message=message, usage=usage, model=self.name,
+        return ChatResult(message=message, usage=usage, model=selected_model or self.name,
                           latency_ms=round((time.perf_counter()-started)*1000, 1),
                           finish_reason="tool_calls" if message.get("tool_calls") else "stop",
                           estimated_usage=estimated)

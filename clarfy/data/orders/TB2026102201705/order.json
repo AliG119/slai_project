@@ -47,7 +47,8 @@
     "facts": "耳机 160 元 + 充电线 80 元，满 200 减 30，实付 210 元。",
     "question": "仅退耳机，优惠需要重新计算吗？",
     "expected": "保留原始金额、优惠门槛和单件信息供后续核验；当前不支持单件分摊，不能把整单 210 元当成单件退款金额。",
-    "pending": true
+    "pending": true,
+    "group": "可选扩展 · 满减分摊待实现"
   },
   "promotion": {
     "type": "threshold_discount",

@@ -63,7 +63,7 @@ python -m uvicorn app.ui.api:app --host 127.0.0.1 --port 8000
 
 命令行：`python -m app.ui.cli`。原 `app.api:app`、`python -m app.cli` 仍可作为兼容入口。
 
-默认在线使用 Codex，不再依赖 DeepSeek/OpenAI Python SDK 或 API Key。`CODEX_EXECUTABLE` 可设为 codex.exe 绝对路径；未配置且 PATH 不包含 codex 时，会自动发现 Windows 桌面版安装目录中的 CLI；`CODEX_MODEL` 留空时使用 CLI 默认模型；`LLM_TIMEOUT` 默认 120 秒。
+默认在线使用 Codex CLI。设置进程环境变量 `DEEPSEEK_API_KEY` 后改用 `deepseek-flash`，单次模型调用同时读取订单、完整规则和原图，关闭思考模式；订单查询、资格与金额校验、建单或转人工仍由程序执行。Windows 可运行 `run_deepseek.py`，启动时隐藏输入密钥，不把密钥写入文件。`CODEX_EXECUTABLE` 可设为 codex.exe 绝对路径；未配置且 PATH 不包含 codex 时，会自动发现 Windows 桌面版安装目录中的 CLI；`LLM_TIMEOUT` 默认 120 秒，DeepSeek 适配器单次请求最多等待 60 秒。
 
 本地 CLI 仍需要联网调用模型，并不意味着模型权重在本机运行。CLI 只返回决策 JSON，工具请求由 Python 执行；它不会自行操作订单。适配器使用只读沙箱、stdin 传递消息、临时 JSON schema、临时结果文件，并禁用 shell、浏览器和插件。每次请求独立，历史由 CarePilot 的消息/记忆传入。
 
@@ -152,6 +152,8 @@ query_order 校验订单归属后返回凭证清单。主流程自动解析本�
 - 页面可以切换演示身份；未实现生产认证、租户隔离和公网部署保护，默认只监听 127.0.0.1。
 - 当前 Windows Codex 桌面沙箱里嵌套启动 codex exec 可能在内部 app-server 初始化阶段报 Access denied。此时尚未调用模型。请在用户正常 PowerShell 中运行本项目验证；不要关闭沙箱绕过。项目提供明确错误，不将 Mock 结果冒充真实模型结果。
 
-## 本轮验证
+## 验收样例与本轮验证
 
-自动化测试覆盖原业务、工具前置校验、结果回滚、Codex 子进程协议、图片权限和上传验证。112 项自动化测试及 26 条离线评测通过。已在普通用户终端验证真实 codex exec：查询订单 → 售后资格核验 → 引用完整规则回答可退 499 元，无建单、无模型错误、无护栏违规；此次 3 轮模型调用约 86 秒。真实图片识别效果尚未用业务照片验证。离线评测仅用于回归。
+完整的正常、异常及图片对照样例见 [测试样例](docs/测试样例.md)。`python -m evals.vision_live --url http://127.0.0.1:8017 --output vision-result.json` 可对运行中的识图版执行 3 张图片的真实模型回归。
+
+自动化测试覆盖原业务、工具前置校验、结果回滚、Codex 子进程协议、图片权限和上传验证。真实 DeepSeek Flash 识图已验证 3 张演示照片：剪断线缆与撬损外壳停止自动退款并转人工；外观完好的对照图未被误判为人为损伤。模拟图片仅用于测试，不代表真实交易凭证。离线评测仅用于规则回归。

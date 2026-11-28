@@ -21,6 +21,7 @@
 .order-select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:14px var(--sans);padding:10px 30px 10px 10px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23536b60' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 .order-browser{min-height:60px;overflow:auto;flex:1}.order-browser>summary{cursor:pointer;padding:8px 2px;font-size:14px}.order-browser .order-list{overflow:visible}.scenario-card{flex-shrink:0;background:#fff;border:1px solid var(--line);padding:12px;border-radius:8px;font-size:13px;line-height:1.65;max-height:34vh;overflow:auto}.scenario-card strong{font-size:14px}.scenario-card p{margin:8px 0;color:#53645b}.scenario-card summary{cursor:pointer}.scenario-card button{font-size:14px;background:var(--accent-soft);padding:8px 12px;border-radius:6px;margin-top:8px}.demo-date{font-size:12px;color:#69766d;line-height:1.6}.records-dialog{width:min(760px,calc(100vw - 28px));max-height:85dvh;padding:24px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:#fff;overflow:auto;box-shadow:0 16px 80px #1d332a30}.records-dialog::backdrop{background:#20332b55}.records-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px}.records-dialog h2{font-size:20px;margin:0}.records-dialog header button{font-size:24px;padding:5px 12px}.records-note,.records-empty p{font-size:14px;color:#65746b;line-height:1.8}.records-empty{padding:40px 12px;text-align:center}.records-dialog h3{font-size:14px;margin-top:24px}.records-dialog .process{border:1px solid var(--line)}.records-dialog .process summary,.records-dialog .tool-summary{font-size:14px;color:#3d584a}.records-dialog .process-phase,.records-dialog .tool-state,.records-dialog .process-status{font-size:12px;color:#627565}.records-dialog pre{color:#3d584a}.order-select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
+<style>.state-change{padding:8px 12px;margin:8px 0;border-left:3px solid #568b78;background:#eef5ef;font-size:13px;line-height:1.7;color:#364e40}.state-change p{margin:4px 0}</style>
 </head>
 <body>
 <div class="mobile-shade" id="mobileShade"></div>
@@ -313,7 +314,7 @@
       toolStart(data) {
         const labels = { query_order:"读取订单与关联图片", query_logistics:"查询物流轨迹", check_after_sale_eligibility:"核验售后条件与退款金额", create_after_sale_ticket:"提交售后工单", transfer_to_human:"转交人工复核", assess_damage_images:"记录图片判断与依据" };
         const row = document.createElement("details"); row.className="tool-step running";
-        row.innerHTML='<summary><span class="tool-label"></span><span class="tool-state">执行中</span></summary><div class="tool-summary"></div><div class="tool-detail">调用工具<pre class="tool-name"></pre>输入参数<pre class="tool-args"></pre>执行结果<pre class="tool-result">等待返回…</pre></div>';
+        row.innerHTML='<summary><span class="tool-label"></span><span class="tool-state">执行中</span></summary><div class="tool-summary"></div><div class="state-change hidden"></div><div class="tool-detail">调用工具<pre class="tool-name"></pre>输入参数<pre class="tool-args"></pre>执行结果<pre class="tool-result">等待返回…</pre></div>';
         row.querySelector(".tool-label").textContent=labels[data.name]||data.name;
         row.querySelector(".tool-name").textContent=data.name;
         row.querySelector(".tool-args").textContent=JSON.stringify(data.args||{},null,2);
@@ -331,6 +332,13 @@
         try {
           const result=JSON.parse(preview), d=result.data||{};
           preview=JSON.stringify(result,null,2);
+          if(result.state_change){
+            let panel=step.row.querySelector('.state-change');
+            if(!panel){panel=document.createElement('div');panel.className='state-change';step.row.querySelector('.tool-summary').after(panel);}
+            const describe=s=>{const ticket=s?.after_sale;const labels={auto_approved:'已自动受理',pending_human:'待人工审核',processing:'处理中'};return (ticket?(labels[ticket.status]||ticket.status)+' · '+ticket.type+' · 审批金额 ¥'+Number(ticket.approved_amount||0).toFixed(2):'未创建售后工单')+'；图片'+(s?.image_reviewed?'已评估':'未评估');};
+            panel.classList.remove('hidden');panel.replaceChildren();
+            for(const [label,value] of [['处理前',result.state_change.before],['处理后',result.state_change.after]]){const line=document.createElement('p');line.textContent=label+'：'+describe(value);panel.append(line);}
+          }
           if(result.ok===false)summary=result.message||summary;
           else if(d.decision)summary=d.decision+(d.max_refund?" · 最高可退 ¥"+d.max_refund:"");
           else if(d.items)summary=d.items.map(i=>i.title).join("、")+" · "+d.status+" · 实付 ¥"+d.paid_amount;
@@ -395,7 +403,7 @@
         }
         this.finished=true;this.process.className="process "+(data.model_error?"failed":"done");
         this.processStatus.textContent=(data.model_error?"模型调用失败":data.blocked_input?"已拦截":"已完成")+" · "+((data.metrics?.latency_ms||0)/1000).toFixed(1)+"s";
-        this.processPhase.textContent=data.model_error?"模型未返回判断。":data.blocked_input?"输入未通过校验，处理已停止。":runs.length?`完成 ${runs.length} 次工具调用，依据执行结果生成答复。`:"本次直接依据已提供的通用规则答复，未调用业务工具。";
+        this.processPhase.textContent=data.model_error?data.model_error:data.blocked_input?"输入未通过校验，处理已停止。":runs.length?`完成 ${runs.length} 次工具调用，依据执行结果生成答复。`:"本次直接依据已提供的通用规则答复，未调用业务工具。";
         this.answer.innerHTML = renderRich(data.answer || "");
         this.answer.dataset.streaming = "0";
         this.renderMeta(data.metrics || {}, data.trace_id);
@@ -540,7 +548,9 @@
       state.orders=data.orders.sort((a,b)=>(a.order_id.endsWith("00101")?-1:b.order_id.endsWith("00101")?1:0));
       $("orderCount").textContent = data.orders.length + " 笔";
       select.replaceChildren(new Option('请选择一笔订单',''));
-      for(const order of state.orders)select.add(new Option((order.scenario?'【'+order.scenario.title+'】':'')+order.title+' · '+order.order_id,order.order_id));
+      const groups=new Map();
+      for(const order of state.orders){const label=order.scenario?.group||'其他订单';if(!groups.has(label)){const group=document.createElement('optgroup');group.label=label;groups.set(label,group);}groups.get(label).append(new Option((order.scenario?'【'+order.scenario.title+'】':'')+order.title+' · '+order.order_id,order.order_id));}
+      [...groups.entries()].sort(([a],[b])=>a.localeCompare(b,'zh-CN')).forEach(([,group])=>select.append(group));
       select.disabled=false;select.value=state.activeOrder;
       $('demoDate').textContent='演示业务时间：'+String(data.demo_now||'').slice(0,10)+'（固定）';
       for (const order of data.orders) {

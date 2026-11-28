@@ -12,6 +12,7 @@ from app.trace import read_trace
     ('TB2026102201702','U1003','pending_human',0),
     ('TB2026101401703','U1001','pending_human',0),
     ('TB2026102201704','U1001',None,0),
+    ('TB2026101401901','U1001',None,0),
 ])
 def test_scenario_state_and_trace(settings,oid,user,status,amount):
     agent=CareAgent(settings,llm=MockLLM(settings),sessions=SessionStore(None))
@@ -19,6 +20,8 @@ def test_scenario_state_and_trace(settings,oid,user,status,amount):
     assert 'demo_scenario' not in agent.orders.public_order(order)
     session=agent.sessions.get_or_create(None,user)
     result=agent.run(session,'订单 '+oid+'：'+order['demo_scenario']['question'])
+    if oid=='TB2026101401703':
+        result=agent.run(session,'订单 '+oid+'：确认帮我申请质量问题换货。')
     assert not result.model_error
     assert any(run.name=='check_after_sale_eligibility' for run in result.tool_runs)
     ticket=agent.orders.get(oid).get('after_sale')
@@ -29,7 +32,7 @@ def test_scenario_state_and_trace(settings,oid,user,status,amount):
         assert ticket['status']==status
         assert ticket['approved_amount']==amount
         assert ticket['policy_ids']
-        again=agent.run(session,'订单 '+oid+'：'+order['demo_scenario']['question'])
+        again=agent.run(session,'订单 '+oid+'：'+('确认帮我申请质量问题换货。' if oid=='TB2026101401703' else order['demo_scenario']['question']))
         assert agent.orders.get(oid)['after_sale']['ticket_id']==ticket['ticket_id']
     calls=[e for e in read_trace(settings.trace_dir,result.trace_id) if e['event']=='tool_call']
     assert any(e['name']=='create_after_sale_ticket' for e in calls)

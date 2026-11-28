@@ -37,11 +37,13 @@ async def health() -> dict[str, Any]:
         "ok": True,
         "version": __version__,
         "mode": settings.mode,
-        "model": (settings.chat_model or "codex-exec") if not settings.offline else "mock",
+        "model": agent.llm.name if not settings.offline else "mock",
         "now": business_now().isoformat(),
         "orders": len(agent.orders),
         "policy_chunks": len(agent.policies.chunks),
         "max_steps": settings.max_steps,
+        "reasoning_effort": settings.reasoning_effort,
+        "timeout_seconds": settings.timeout,
     }
 
 

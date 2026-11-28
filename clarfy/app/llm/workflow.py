@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
@@ -198,6 +199,15 @@ class CareAgent:
             )
             return finish(guardrails.SAFE_INPUT_REPLY, blocked_input=True)
 
+        if getattr(self.llm, "direct_decision", False):
+            ids = re.findall(r"\b[A-Z]{2,4}\d{10,}\b", user_text.upper())
+            oid = ids[0] if len(set(ids)) == 1 else ""
+            if not ids and any(word in user_text for word in ("这笔", "退货", "退款", "确认提交", "换货")):
+                oid = (session.facts.get("last_order") or {}).get("order_id", "")
+            if oid:
+                from .direct import run_direct
+                return run_direct(self, session, user_text, oid, ctx, tracer, emit, started)
+
         # ---------------------------------------------------------- 构建上下文
         user = self.orders.user(session.user_id)
         system_prompt = build_system_prompt(
@@ -251,14 +261,16 @@ class CareAgent:
                         kwargs["images"] = paths
                         call_messages.append({"role": "system", "content": "本次订单原图附件清单：" +
                                               json.dumps(manifest, ensure_ascii=False)})
+                tracer.log("llm_request", step=step, image_count=len(paths), timeout_seconds=self.settings.timeout)
                 chat = self.llm.chat(call_messages, tools=self.registry.schemas(), on_token=token_cb, **kwargs)
                 ctx.presented_evidence = presented if not self.settings.offline else {}
                 ctx.presented_image_hashes = image_hashes if not self.settings.offline else {}
                 ctx.visual_model_evaluated = bool(paths) and not self.settings.offline
             except Exception as exc:  # 网络/额度等异常降级为转人工
-                model_error = "模型调用失败，未获得模型判断；详情请查看本轮执行轨迹。"
+                model_error = ("模型处理超时，本轮未获得完整判断。" if "超时" in str(exc)
+                               else "模型调用失败，本轮未获得完整判断；详情请查看执行轨迹。")
                 tracer.log("llm_error", step=step, error=f"{type(exc).__name__}: {exc}")
-                self._safe_handoff(ctx, session, tool_runs, tracer, emit)
+                self._safe_handoff(ctx, session, tool_runs, tracer, emit, reason="模型调用失败，需要人工介入", summary=model_error)
                 handoff = True
                 answer = self._handoff_text(tool_runs)
                 if emit:
@@ -532,6 +544,8 @@ class CareAgent:
         tool_runs: list[ToolRun],
         tracer: Tracer,
         emit: ProgressFn | None,
+        reason: str = "智能客服校验未通过，需要人工介入",
+        summary: str = "自动兜底转接：模型回复多次未通过合规校验。",
     ) -> None:
         existing = session.facts.get("last_handoff") or {}
         if existing.get("turn") == session.turn and existing.get("ticket_id"):
@@ -546,8 +560,8 @@ class CareAgent:
                 break
         args = {
             "order_id": order_id,
-            "reason": "智能客服校验未通过，需要人工介入",
-            "summary": "自动兜底转接：模型回复多次未通过合规校验。",
+            "reason": reason,
+            "summary": summary,
         }
         self._emit(emit, "tool_start", {"name": "transfer_to_human", "args": args})
         result = self.registry.execute("transfer_to_human", args, ctx)
@@ -573,16 +587,18 @@ class CareAgent:
 
     def _handoff_text(self, tool_runs: list[ToolRun]) -> str:
         ticket = ""
+        minutes = 30
         for run in reversed(tool_runs):
             if run.name == "transfer_to_human" and run.ok:
                 ticket = (run.result.get("data") or {}).get("ticket_id", "")
+                minutes = (run.result.get("data") or {}).get("sla_minutes", 30)
                 break
         suffix = f"（工单 {ticket}）" if ticket else ""
         if not ticket:
             return "抱歉，自动处理未完成，转人工登记也未成功。请稍后重试或联系店铺客服。"
         return (
             "抱歉，为了确保信息准确，我已为您转接人工客服"
-            f"{suffix}，预计 10 分钟内响应。您不需要重复描述问题。"
+            f"{suffix}，预计 {minutes} 分钟内响应。您不需要重复描述问题。"
         )
 
     # ------------------------------------------------------------------ 记忆

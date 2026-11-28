@@ -28,6 +28,8 @@ def test_structured_tool_call_and_no_shell(settings,monkeypatch):
     assert observed["kwargs"]["shell"] is False
     assert observed["command"][-1]=="-" and "查订单" in observed["prompt"]
     assert "read-only" in observed["command"]
+    assert observed["command"][observed["command"].index("--model")+1] == settings.chat_model
+    assert 'model_reasoning_effort="low"' in observed["command"]
     assert not Path(observed["command"][observed["command"].index("--output-last-message")+1]).exists()
 
 def test_cli_image_attachment(settings,monkeypatch,tmp_path):
