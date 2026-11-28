@@ -1,0 +1,33 @@
+{
+  "demo_date": "2026-11-28",
+  "orders": [
+    {"id": "ORD-1001", "buyer_id": "B001", "delivered_at": "2026-11-24", "items": [{"sku": "SNACK-01", "name": "每日坚果礼盒", "category": "food", "unit_price": "80.00", "quantity": 2, "opened": false, "warranty_days": 0}], "coupon": null},
+    {"id": "ORD-1002", "buyer_id": "B002", "delivered_at": "2026-11-25", "items": [{"sku": "CABLE-02", "name": "桌面充电套装", "category": "electronics", "unit_price": "100.00", "quantity": 1, "opened": false, "warranty_days": 365}, {"sku": "HUB-02", "name": "USB-C 扩展坞", "category": "electronics", "unit_price": "140.00", "quantity": 1, "opened": false, "warranty_days": 365}], "coupon": {"threshold": "200.00", "discount": "30.00"}},
+    {"id": "ORD-1003", "buyer_id": "B003", "delivered_at": "2026-11-26", "items": [{"sku": "CHARGE-03", "name": "便携快充头", "category": "electronics", "unit_price": "89.00", "quantity": 1, "opened": false, "warranty_days": 365}], "coupon": null},
+    {"id": "ORD-1004", "buyer_id": "B004", "delivered_at": "2026-11-26", "items": [{"sku": "FRUIT-04", "name": "冻干水果小袋", "category": "food", "unit_price": "15.00", "quantity": 1, "opened": true, "warranty_days": 0}], "coupon": null},
+    {"id": "ORD-1005", "buyer_id": "B005", "delivered_at": "2026-11-25", "items": [{"sku": "COOKIE-05", "name": "手工曲奇罐装", "category": "food", "unit_price": "39.00", "quantity": 1, "opened": true, "warranty_days": 0}], "coupon": null},
+    {"id": "ORD-1006", "buyer_id": "B006", "delivered_at": "2026-11-01", "items": [{"sku": "EARPHONE-06", "name": "无线蓝牙耳机", "category": "electronics", "unit_price": "129.00", "quantity": 1, "opened": true, "warranty_days": 365}], "coupon": null},
+    {"id": "ORD-1007", "buyer_id": "B007", "delivered_at": "2026-11-25", "items": [{"sku": "STAND-07", "name": "折叠手机支架", "category": "electronics", "unit_price": "69.00", "quantity": 1, "opened": false, "warranty_days": 180}], "coupon": null},
+    {"id": "ORD-1008", "buyer_id": "B008", "delivered_at": "2026-11-27", "items": [{"sku": "CANDY-08", "name": "果汁软糖小包", "category": "food", "unit_price": "12.50", "quantity": 1, "opened": true, "warranty_days": 0}], "coupon": null}
+  ],
+  "buyers": [
+    {"id": "B001", "name": "陈同学", "orders_90d": 10, "returns_90d": 1, "refund_only_90d": 0},
+    {"id": "B002", "name": "林女士", "orders_90d": 8, "returns_90d": 1, "refund_only_90d": 0},
+    {"id": "B003", "name": "王先生", "orders_90d": 10, "returns_90d": 6, "refund_only_90d": 3},
+    {"id": "B004", "name": "李女士", "orders_90d": 4, "returns_90d": 0, "refund_only_90d": 0},
+    {"id": "B005", "name": "赵同学", "orders_90d": 3, "returns_90d": 0, "refund_only_90d": 0},
+    {"id": "B006", "name": "周先生", "orders_90d": 7, "returns_90d": 1, "refund_only_90d": 0},
+    {"id": "B007", "name": "刘女士", "orders_90d": 5, "returns_90d": 0, "refund_only_90d": 0},
+    {"id": "B008", "name": "黄同学", "orders_90d": 2, "returns_90d": 0, "refund_only_90d": 0}
+  ],
+  "scenarios": [
+    {"id": "normal", "title": "正常退货 · 自动退款", "description": "7天内、未拆封、退件验收完成，退款80.00元。", "expected_decision": "APPROVED", "request": {"order_id": "ORD-1001", "sku": "SNACK-01", "quantity": 1, "reason": "no_reason", "request_type": "return_refund", "evidence": false, "return_received": true, "requested_amount": null, "as_of": "2026-11-28", "message": "买多了，未拆封的一盒已退回并验收。"}},
+    {"id": "coupon", "title": "满减回收 · 精确重算", "description": "240减30实付210，退100元单品后保留商品不满200，实际退70.00元。", "expected_decision": "APPROVED", "request": {"order_id": "ORD-1002", "sku": "CABLE-02", "quantity": 1, "reason": "no_reason", "request_type": "return_refund", "evidence": false, "return_received": true, "requested_amount": null, "as_of": "2026-11-28", "message": "充电套装用不上，已原包装退回。"}},
+    {"id": "risk", "title": "历史风控 · 店长复核", "description": "退货率60%且近期仅退款3次，暂停自动打款并转人工核验。", "expected_decision": "MANUAL_REVIEW", "request": {"order_id": "ORD-1003", "sku": "CHARGE-03", "quantity": 1, "reason": "no_reason", "request_type": "return_refund", "evidence": false, "return_received": true, "requested_amount": null, "as_of": "2026-11-28", "message": "这笔也要退货退款，商品已退回。"}},
+    {"id": "evidence", "title": "质量反馈 · 等待补证", "description": "买家反馈质量问题但未提交凭证，要求补充照片或视频。", "expected_decision": "NEED_EVIDENCE", "request": {"order_id": "ORD-1004", "sku": "FRUIT-04", "quantity": 1, "reason": "quality", "request_type": "refund_only", "evidence": false, "return_received": false, "requested_amount": null, "as_of": "2026-11-28", "message": "水果袋里有异物，我还没有上传照片。"}},
+    {"id": "opened", "title": "食品已拆封 · 不符条件", "description": "拆封食品申请无理由退货，根据店铺演示规则驳回。", "expected_decision": "REJECTED", "request": {"order_id": "ORD-1005", "sku": "COOKIE-05", "quantity": 1, "reason": "no_reason", "request_type": "return_refund", "evidence": false, "return_received": false, "requested_amount": null, "as_of": "2026-11-28", "message": "已经打开吃了一些，不喜欢口味想退货。"}},
+    {"id": "warranty", "title": "超7天质量 · 切换质保", "description": "签收27天但仍在365天质保期内，凭证已提交，进入换新流程。", "expected_decision": "WARRANTY_REPLACEMENT", "request": {"order_id": "ORD-1006", "sku": "EARPHONE-06", "quantity": 1, "reason": "quality", "request_type": "return_refund", "evidence": true, "return_received": false, "requested_amount": null, "as_of": "2026-11-28", "message": "耳机一侧没有声音，已提供故障视频。"}},
+    {"id": "return", "title": "符合退货 · 等待验收", "description": "退货条件通过但退件尚未验收，显示69.00元预估，不执行打款。", "expected_decision": "WAITING_RETURN", "request": {"order_id": "ORD-1007", "sku": "STAND-07", "quantity": 1, "reason": "no_reason", "request_type": "return_refund", "evidence": false, "return_received": false, "requested_amount": null, "as_of": "2026-11-28", "message": "支架未拆封，准备寄回。"}},
+    {"id": "small", "title": "小额质量 · 仅退款", "description": "12.50元质量问题有凭证，满足20元以内小额仅退款条件。", "expected_decision": "APPROVED", "request": {"order_id": "ORD-1008", "sku": "CANDY-08", "quantity": 1, "reason": "quality", "request_type": "refund_only", "evidence": true, "return_received": false, "requested_amount": null, "as_of": "2026-11-28", "message": "糖果包装漏气变质，照片客服已核验。"}}
+  ]
+}

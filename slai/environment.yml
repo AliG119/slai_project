@@ -1,0 +1,5 @@
+name: slai
+dependencies:
+  - python=3.10
+  - tk
+# Existing environment is used directly. Recreation is optional.
